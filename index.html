@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini Pixel Chat</title>
+  
+  <!-- Import Pixelify Sans from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Meet The Artist Palette */
+      --pixel-orange: #F26539;
+      --pixel-beige-light: #F5EBD4;
+      --pixel-beige-dark: #EADBC3; 
+      --pixel-black: #15131C;
+      --pixel-green-bg: #2E8B6E; 
+      
+      --bg-color: var(--pixel-green-bg);
+      /* Use Pixelify Sans */
+      --main-font: 'Pixelify Sans', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--main-font);
+      background-color: var(--bg-color);
+      color: var(--pixel-black);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      
+      /* Ensure crisp text */
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: grayscale;
+      
+      /* Background texture */
+      background-image: radial-gradient(var(--pixel-black) 1px, transparent 1px);
+      background-size: 20px 20px;
+      background-color: var(--pixel-green-bg);
+    }
+
+    /* Force font on inputs */
+    input, button, textarea, select {
+      font-family: var(--main-font) !important;
+    }
+
+    #root {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      padding: 20px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .main-window {
+      box-shadow: 8px 8px 0px var(--pixel-black);
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+    
+    @media (max-width: 600px) {
+      #root {
+        padding: 5px; 
+      }
+      .main-window {
+        box-shadow: none !important;
+      }
+    }
+    
+    ::-webkit-scrollbar {
+      width: 16px;
+      background: var(--pixel-beige-dark);
+      border-left: 2px solid var(--pixel-black);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--pixel-orange);
+      border: 2px solid var(--pixel-black);
+      box-shadow: inset -2px -2px 0px rgba(0,0,0,0.2);
+    }
+  </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./index.tsx"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
